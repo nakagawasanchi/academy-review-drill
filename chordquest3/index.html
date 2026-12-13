@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="hero" style="padding-top:18px">
       <h1 style="font-size:24px"><small>コードクエスト</small>さよ先生特別講義 復習ドリル</h1>
     </div>
-    <div class="say"><img class="face" src="img/face.webp" alt="さよ先生"><div class="bubble"><small>さよ先生</small>今日の冒険を復習してみましょう！全13問です。<br>開くたびに冒険する国（Key）が変わるので、何回でも挑戦してみてくださいね♪</div></div>
+    <div class="say"><img class="face" src="img/face.webp" alt="さよ先生"><div class="bubble"><small>さよ先生</small>今日の冒険を復習してみましょう！全14問です。<br>開くたびに冒険する国（Key）が変わるので、何回でも挑戦してみてくださいね♪</div></div>
     <div class="map">
       <h2>冒険の地図</h2>
       <ol>
@@ -310,6 +310,12 @@ const GEN = {
       ex:`まずはディグリーに直してみましょう：${p.map(d=>romanOf(d)).join(' - ')}<br>Key of ${keyName(k)}：${diaList(k)}`};
   },
   // 4. 冒険エリア
+  funcName(){
+    const ans = '機能（ファンクション）';
+    return {stage:3, k:{li:0,acc:0}, noKey:true, q:`故郷系(T)・旅路系(SD)・戦い系(D)のような<span class="big">コードの役割のことを何と呼ぶ？</span>`,
+      choices: shuffle([ans, '昨日（イエスタデイ）', '操作（オペレーション）', '役柄（ロール）']), ans, small:true,
+      ex:`コードの役割は<b>機能（Function）</b>と呼びます。役割は T・SD・D の3つです。<br>カタチではなく「傾向」で分けるのがポイントですね！`};
+  },
   func(){
     const k = freshKey(), d = rnd(7), ans = FNAME[FUNC[d]];
     return {stage:3, k, q:`Key of ${keyName(k)} の<span class="big">${diaName(k,d)}（${romanOf(d)}）</span>はどのエリア？`,
@@ -349,7 +355,7 @@ const GEN = {
       ex:`Key of ${keyName(k)}：${diaList(k)}<br>${ans} は ${romanOf(b.d,b.alt,b.q)}（ダイアトニック以外）`};
   },
 };
-const ORDER = ['scaleNote','pattern','quality','degToChord','chordToDeg','degToChord','progression','transpose','func','substitute','func','borrowed','notDia'];
+const ORDER = ['scaleNote','pattern','quality','degToChord','chordToDeg','degToChord','progression','transpose','funcName','func','substitute','func','borrowed','notDia'];
 const STAGES = ['冒険する国','キャラクター図鑑','冒険ルート','冒険エリア','異国からの助っ人'];
 const SIMG = ['kingdom','party','route','route','degree'];
 const PRAISE = ['正解です！さすがです！','その調子です♪','バッチリです！','いいですね、冒険が進んでいます！','完璧です！'];
@@ -402,9 +408,9 @@ function answer(btn, c){
 $('next').onclick = () => { idx++; idx < Q.length ? show() : result(); };
 
 const RANKS = [
-  [13,'伝説の勇者','全問正解、すごいです！どの国でも自由に冒険できますね。次回の授業も楽しみにしていてくださいね♪'],
-  [11,'熟練の冒険者','あと少しで全問正解です！ふりかえりを見て、もう1回挑戦してみましょう！'],
-  [8,'一人前の冒険者','地図はだいぶ読めてきましたね！ダイアトニックの並びを唱えながら復習してみましょう♪'],
+  [14,'伝説の勇者','全問正解、すごいです！どの国でも自由に冒険できますね。次回の授業も楽しみにしていてくださいね♪'],
+  [12,'熟練の冒険者','あと少しで全問正解です！ふりかえりを見て、もう1回挑戦してみましょう！'],
+  [9,'一人前の冒険者','地図はだいぶ読めてきましたね！ダイアトニックの並びを唱えながら復習してみましょう♪'],
   [4,'見習い冒険者','いいスタートです！スライドを見返して、もう一度挑戦してみましょう。'],
   [0,'旅立ちの村人','冒険はここからです！まずは M-m-m-M-M-m-dim を唱えてみましょう♪'],
 ];
