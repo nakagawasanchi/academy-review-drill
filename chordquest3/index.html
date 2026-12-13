@@ -122,7 +122,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="hero" style="padding-top:18px">
       <h1 style="font-size:24px"><small>第3回 特別講義 復習ドリル</small>コードクエスト</h1>
     </div>
-    <div class="say"><img class="face" src="img/face.webp" alt="さよ先生"><div class="bubble"><small>さよ先生</small>今日の冒険の復習だよ！全13問。<br>開くたびに冒険する国（Key）が変わるから、何回でも挑戦してね♪</div></div>
+    <div class="say"><img class="face" src="img/face.webp" alt="さよ先生"><div class="bubble"><small>さよ先生</small>今日の冒険を復習してみましょう！全13問です。<br>開くたびに冒険する国（Key）が変わるので、何回でも挑戦してみてくださいね♪</div></div>
     <div class="map">
       <h2>冒険の地図</h2>
       <ol>
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="name">
       <label for="nick">Jazz-Stepsのユーザーネーム（結果画面に出ます）</label>
       <input id="nick" maxlength="30" autocomplete="off" placeholder="アプリのユーザーネームを入力">
-      <span id="nickErr" class="hidden" style="font-size:12px;color:var(--ng)">ユーザーネームを入れてから出発してね</span>
+      <span id="nickErr" class="hidden" style="font-size:12px;color:var(--ng)">ユーザーネームを入れてから出発してください</span>
     </div>
     <button class="btn" id="go">冒険に出発する</button>
   </section>
@@ -167,7 +167,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="keys" id="keys"></div>
       <div class="stamp" id="stamp"></div>
     </div>
-    <div class="shot"><b>📸 この画面をスクショして</b><br>アカデミーのチャットに貼ってね！<br>（上の「冒険の記録」が入るように撮ってください）</div>
+    <div class="shot"><b>📸 この画面をスクショして</b><br>アカデミーのチャットに貼ってください！<br>（上の「冒険の記録」が入るように撮ってください）</div>
     <div class="miss hidden" id="miss"><h3>まちがえた問題のふりかえり</h3><ul id="missList"></ul></div>
     <button class="btn" id="again">もう一度挑戦（問題が変わります）</button>
     <p class="foot">Jazz-Steps Academy 特別講義「コードクエスト」第3回の復習用です</p>
@@ -232,7 +232,7 @@ const GEN = {
     const c = [nn(s[i].li,s[i].acc+1), nn(s[i].li,s[i].acc-1), nn(s[(i+1)%7].li,s[(i+1)%7].acc), nn(s[i-1].li,s[i-1].acc)];
     return {stage:0, k, q:`Key of ${keyName(k)} のメジャースケール。<span class="big">${i+1}番目の音は？</span>`,
       choices: fill(ans, c), ans,
-      ex:`${keyName(k)}メジャースケール：${s.map(x=>nn(x.li,x.acc)).join(' ')}<br>全・全・半・全・全・全・半 で数えよう。`};
+      ex:`${keyName(k)}メジャースケール：${s.map(x=>nn(x.li,x.acc)).join(' ')}<br>全・全・半・全・全・全・半 で数えてみましょう。`};
   },
   pattern(){
     const ans = '全全半全全全半', wrongs = [];
@@ -243,7 +243,7 @@ const GEN = {
     }
     return {stage:0, k:{li:0,acc:0}, noKey:true, q:`メジャースケールの<span class="big">音の並び方は？</span>`,
       choices: shuffle([ans, '男女男男女男女', ...wrongs]), ans, small:true,
-      ex:`さあみんなで唱えよう！<b>全・全・半・全・全・全・半</b><br>この並びさえ守れば、どの音から始めてもメジャースケールになるよ。`};
+      ex:`みんなで唱えてみましょう！<b>全・全・半・全・全・全・半</b><br>この並びさえ守れば、どの音から始めてもメジャースケールになります。`};
   },
   quality(){
     const k = freshKey(), d = rnd(7), ans = QNAME[DQ[d]];
@@ -295,7 +295,7 @@ const GEN = {
     wrongs.unshift(p.map(d=>diaName(kk,d)).join(' → '));
     return {stage:2, k, q:`Key of C で <span class="big" style="font-size:20px">${src}</span>この進行を Key of ${keyName(k)} にトランスポーズすると？`,
       choices: fill(ans, wrongs), ans, small:true,
-      ex:`まずディグリーに直す：${p.map(d=>romanOf(d)).join(' - ')}<br>Key of ${keyName(k)}：${diaList(k)}`};
+      ex:`まずはディグリーに直してみましょう：${p.map(d=>romanOf(d)).join(' - ')}<br>Key of ${keyName(k)}：${diaList(k)}`};
   },
   // 4. 冒険エリア
   func(){
@@ -320,11 +320,11 @@ const GEN = {
     do { k = freshKey(); b = pick(B); c = chordOf(k,b.d,b.alt,b.q); t++; } while (awkward(c) && t<30);
     const ans = c.name;
     const cand = [diaName(k,b.d), chordOf(k,b.d,b.alt===0?-1:0,b.q).name, chordOf(k,b.d,b.alt,b.q==='m'?'':'m').name, diaName(k,(b.d+1)%7), diaName(k,(b.d+6)%7), chordOf(k,b.d,1,b.q).name];
-    const hint = b.alt<0 ? `${ROMAN[b.d]}の音（${nn(scale(k)[b.d].li,scale(k)[b.d].acc)}）を半音下げた ${nn(c.li,c.acc)} がルート。` :
-                 `ダイアトニックの ${romanOf(b.d)}＝${diaName(k,b.d)} の種類だけを変える。`;
+    const hint = b.alt<0 ? `${ROMAN[b.d]}の音（${nn(scale(k)[b.d].li,scale(k)[b.d].acc)}）を半音下げた ${nn(c.li,c.acc)} がルートになります。` :
+                 `ダイアトニックの ${romanOf(b.d)}＝${diaName(k,b.d)} の種類だけを変えます。`;
     return {stage:4, k, q:`Key of ${keyName(k)} の曲に<span class="big">${romanOf(b.d,b.alt,b.q)}</span>が出てきた。弾くコードは？`,
       choices: fill(ans, cand), ans,
-      ex:`数字の通りに弾くだけ！${hint}<br>※同主調から借りてくるコード＝モーダルインターチェンジ`};
+      ex:`数字の通りに弾くだけです！${hint}<br>※同主調から借りてくるコード＝モーダルインターチェンジ`};
   },
   notDia(){
     const B = [ {d:2,alt:0,q:''}, {d:3,alt:0,q:'m'}, {d:5,alt:-1,q:''}, {d:5,alt:0,q:''}, {d:1,alt:0,q:''} ];
@@ -340,8 +340,8 @@ const GEN = {
 const ORDER = ['scaleNote','pattern','quality','degToChord','chordToDeg','degToChord','progression','transpose','func','substitute','func','borrowed','notDia'];
 const STAGES = ['冒険する国','キャラクター図鑑','冒険ルート','冒険エリア','異国からの助っ人'];
 const SIMG = ['kingdom','party','route','route','degree'];
-const PRAISE = ['正解！さすが！','その調子♪','バッチリ！','いいね、冒険が進んでるよ！','完璧！'];
-const CHEER = ['おしい！','ドンマイ！ここを確認しよう','大丈夫、次で取り返そう！'];
+const PRAISE = ['正解です！さすがです！','その調子です♪','バッチリです！','いいですね、冒険が進んでいます！','完璧です！'];
+const CHEER = ['おしいです！','ここを一緒に確認してみましょう','大丈夫です、次で取り返しましょう！'];
 
 /* ---------- 進行 ---------- */
 let Q = [], idx = 0, log = [];
@@ -390,11 +390,11 @@ function answer(btn, c){
 $('next').onclick = () => { idx++; idx < Q.length ? show() : result(); };
 
 const RANKS = [
-  [13,'伝説の勇者','全問正解！すごい！どの国でも自由に冒険できるね。次回の授業も楽しみにしててね♪'],
-  [11,'熟練の冒険者','あと少しで全問正解！ふりかえりを見て、もう1回いってみよう！'],
-  [8,'一人前の冒険者','地図はだいぶ読めてきたね！ダイアトニックの並びを唱えながら復習しよう♪'],
-  [4,'見習い冒険者','いいスタート！スライドを見返して、もう一度挑戦してみてね。'],
-  [0,'旅立ちの村人','冒険はここから！まずは M-m-m-M-M-m-dim を唱えてみよう♪'],
+  [13,'伝説の勇者','全問正解、すごいです！どの国でも自由に冒険できますね。次回の授業も楽しみにしていてくださいね♪'],
+  [11,'熟練の冒険者','あと少しで全問正解です！ふりかえりを見て、もう1回挑戦してみましょう！'],
+  [8,'一人前の冒険者','地図はだいぶ読めてきましたね！ダイアトニックの並びを唱えながら復習してみましょう♪'],
+  [4,'見習い冒険者','いいスタートです！スライドを見返して、もう一度挑戦してみましょう。'],
+  [0,'旅立ちの村人','冒険はここからです！まずは M-m-m-M-M-m-dim を唱えてみましょう♪'],
 ];
 function result(){
   $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
