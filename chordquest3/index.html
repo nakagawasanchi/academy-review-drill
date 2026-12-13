@@ -399,7 +399,7 @@ function answer(btn, c){
   });
   const fb = $('fb');
   fb.className = 'fb' + (ok ? '' : ' ng');
-  fb.innerHTML = `<b class="t ${ok?'ok':'ng'}">${ok ? pick(PRAISE) : pick(CHEER) + '<br>正解は ' + q.ans}</b>${q.ex}`;
+  fb.innerHTML = `<b class="t ${ok?'ok':'ng'}">${ok ? pick(PRAISE) : (c === '男女男男女男女' ? '大不正解！！ふざけるのもたいがいにしてください👹' : pick(CHEER)) + '<br>正解は ' + q.ans}</b>${q.ex}`;
   $('fbw').classList.remove('hidden');
   $('next').textContent = idx === Q.length-1 ? '冒険の記録を見る' : '次へ';
   $('next').classList.remove('hidden');
