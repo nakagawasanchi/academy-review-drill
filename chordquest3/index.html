@@ -19,6 +19,11 @@ body{background:radial-gradient(120% 80% at 50% 0%,#213a6e 0%,var(--bg) 60%) fix
   min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
   -webkit-tap-highlight-color:transparent}
 .app{max-width:480px;margin:0 auto}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,10,22,.82);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mbox{width:100%;max-width:360px;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:22px 20px;text-align:center}
+.mbox h2{margin:0 0 10px;font-size:18px;color:var(--gold2)}
+.mbox p{margin:0 0 18px;font-size:15px;line-height:1.8}
+body.lock{overflow:hidden}
 .note{font-size:11px;line-height:1.6;color:var(--sub);text-align:center;margin:0 0 4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
 .brand{font-size:11px;letter-spacing:.12em;color:var(--gold);text-align:center;margin:4px 0 0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -113,9 +118,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot{font-size:11px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.7}
 </style>
 </head>
-<body>
+<body class="lock">
 <div class="app">
-  <p class="note">これは中川が趣味でアドリブで作ったコンテンツです。さよ先生およびJazz-Steps公式のものではありません。</p>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mbox">
+      <h2 id="mTitle">はじめに</h2>
+      <p>これは中川が趣味でアドリブで作ったコンテンツです。<br>さよ先生およびJazz-Steps公式のものではありません。</p>
+      <button class="btn" id="mOk">理解して始める</button>
+    </div>
+  </div>
 
   <!-- スタート -->
   <section id="start">
@@ -417,6 +428,7 @@ function result(){
   $('missList').innerHTML = miss.map(x => `<li>${x.q.q.replace(/<[^>]+>/g,' ')}<br>→ <span class="a">${x.q.ans}</span></li>`).join('');
   window.scrollTo({top:0});
 }
+$('mOk').onclick = () => { $('modal').remove(); document.body.classList.remove('lock'); };
 $('go').onclick = () => {
   if (!$('nick').value.trim()) { $('nickErr').classList.remove('hidden'); $('nick').focus(); return; }
   build(); $('start').classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
