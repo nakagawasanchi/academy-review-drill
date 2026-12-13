@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>コードクエスト 復習ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1b33; --bg2:#16264a; --card:#1c2f5a; --ink:#f4efe2; --sub:#b9c0d4;
+  --gold:#e5b94e; --gold2:#f5d98a; --ok:#3fc58a; --ng:#ef6b6b; --line:#2c4378;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#213a6e 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:var(--f);
+  min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  -webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto}
+.brand{font-size:11px;letter-spacing:.12em;color:var(--gold);text-align:center;margin:4px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* start */
+.hero{text-align:center;padding:28px 4px 8px}
+.hero .stars{color:var(--gold);letter-spacing:.5em;font-size:13px}
+.hero h1{font-size:30px;font-weight:900;margin:10px 0 4px;line-height:1.25}
+.hero h1 small{display:block;font-size:15px;font-weight:700;color:var(--gold2);margin-bottom:6px}
+.hero p{color:var(--sub);font-size:14px;line-height:1.8;margin:12px 0 0}
+.map{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:20px 0}
+.map h2{font-size:13px;color:var(--gold);margin:0 0 8px;letter-spacing:.08em}
+.map ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.map li{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.map li b{color:var(--gold2);min-width:20px}
+.map li span{color:var(--sub);font-size:12px}
+.name{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.name label{font-size:12px;color:var(--sub)}
+.name input{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d00;box-shadow:0 4px 0 #9c7a22}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9c7a22}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none;font-size:15px;padding:13px}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:10px;margin:8px 0 14px}
+.stage{font-size:12px;font-weight:700;color:#2a1d00;background:var(--gold);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.bar{flex:1;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.cnt{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.key{display:inline-block;font-size:13px;font-weight:700;color:var(--gold2);border:1px solid var(--gold);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.q{font-size:18px;font-weight:700;line-height:1.7;margin:0}
+.q .big{display:block;font-size:26px;font-weight:900;color:var(--gold2);margin:8px 0 2px;letter-spacing:.04em}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choices button{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:14px;font-size:19px;font-weight:700;text-align:center;min-height:56px;letter-spacing:.03em}
+.choices button.ok{border-color:var(--ok);background:#163d34}
+.choices button.ng{border-color:var(--ng);background:#47222a}
+.choices button:disabled{cursor:default}
+.choices button.dim{opacity:.45}
+.fb{margin-top:14px;border-radius:12px;padding:14px;font-size:14px;line-height:1.75;background:var(--bg2);border-left:4px solid var(--ok)}
+.fb.ng{border-left-color:var(--ng)}
+.fb b.t{font-size:16px;display:block;margin-bottom:4px}
+.fb .ok{color:var(--ok)} .fb .ng{color:var(--ng)}
+.next{margin-top:14px}
+
+/* result */
+#result{padding-top:6px}
+.rcard{background:linear-gradient(180deg,#203868,#172a52);border:2px solid var(--gold);border-radius:18px;padding:20px 18px;text-align:center}
+.rcard .lbl{font-size:12px;color:var(--gold);letter-spacing:.12em}
+.rcard h2{margin:4px 0 0;font-size:18px}
+.who{font-size:14px;color:var(--sub);margin-top:4px}
+.score{font-size:64px;font-weight:900;line-height:1;margin:14px 0 4px;color:var(--gold2)}
+.score small{font-size:22px;color:var(--ink)}
+.rank{font-size:20px;font-weight:900;margin:6px 0 2px}
+.rank-sub{font-size:13px;color:var(--sub)}
+.stg{margin:16px 0 0;display:grid;gap:6px;text-align:left}
+.stg div{display:flex;justify-content:space-between;font-size:14px;background:rgba(0,0,0,.18);border-radius:8px;padding:8px 10px}
+.stg b{color:var(--gold2);font-variant-numeric:tabular-nums}
+.keys{font-size:12px;color:var(--sub);margin-top:12px;line-height:1.6}
+.stamp{font-size:12px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
+.shot{margin:16px 0;background:#3a2c08;border:1px dashed var(--gold);border-radius:12px;padding:14px;font-size:14px;line-height:1.7;text-align:center}
+.shot b{color:var(--gold2);font-size:16px}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.miss h3{font-size:14px;margin:0 0 8px;color:var(--gold)}
+.miss ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.miss li{font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:8px}
+.miss li:first-child{border-top:0;padding-top:0}
+.miss .a{color:var(--ok);font-weight:700}
+.foot{font-size:11px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app">
+  <p class="brand">Jazz-Steps Academy</p>
+
+  <!-- スタート -->
+  <section id="start">
+    <div class="hero">
+      <div class="stars">✦ ✦ ✦</div>
+      <h1><small>第3回 特別講義 復習ドリル</small>コードクエスト</h1>
+      <p>12/13 さよ先生の授業の復習です。全12問。<br>開くたびに、出てくるKey（国）が変わります。</p>
+    </div>
+    <div class="map">
+      <h2>冒険の地図</h2>
+      <ol>
+        <li><b>1</b><div>冒険する国 <span>Key とスケール</span></div></li>
+        <li><b>2</b><div>キャラクター図鑑 <span>ディグリーネーム</span></div></li>
+        <li><b>3</b><div>冒険ルート <span>定番のコード進行・トランスポーズ</span></div></li>
+        <li><b>4</b><div>冒険エリア <span>T・SD・D の3つの機能</span></div></li>
+        <li><b>5</b><div>異国からの助っ人 <span>ダイアトニック以外のコード</span></div></li>
+      </ol>
+    </div>
+    <div class="name">
+      <label for="nick">ニックネーム（結果画面に出ます・空欄でもOK）</label>
+      <input id="nick" maxlength="20" autocomplete="off" placeholder="例）ぴあの太郎">
+    </div>
+    <button class="btn" id="go">冒険に出発する</button>
+  </section>
+
+  <!-- 問題 -->
+  <section id="quiz" class="hidden">
+    <div class="top"><span class="stage" id="stage"></span><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span></div>
+    <div class="qcard">
+      <span class="key" id="key"></span>
+      <p class="q" id="q"></p>
+      <div class="choices" id="choices"></div>
+      <div class="fb hidden" id="fb"></div>
+      <button class="btn next hidden" id="next">次へ</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hidden">
+    <div class="rcard" id="rcard">
+      <div class="lbl">✦ コードクエスト 第3回 復習ドリル ✦</div>
+      <h2>冒険の記録</h2>
+      <div class="who" id="who"></div>
+      <div class="score" id="score"></div>
+      <div class="rank" id="rank"></div>
+      <div class="rank-sub" id="rankSub"></div>
+      <div class="stg" id="stg"></div>
+      <div class="keys" id="keys"></div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="shot"><b>📸 この画面をスクショして</b><br>アカデミーのチャットに貼ってね！<br>（上の「冒険の記録」が入るように撮ってください）</div>
+    <div class="miss hidden" id="miss"><h3>まちがえた問題のふりかえり</h3><ul id="missList"></ul></div>
+    <button class="btn" id="again">もう一度挑戦（問題が変わります）</button>
+    <p class="foot">Jazz-Steps Academy 特別講義「コードクエスト」第3回の復習用です</p>
+  </section>
+</div>
+
+<script>
+/* ---------- 音の計算 ---------- */
+const LET = ['C','D','E','F','G','A','B'];
+const PC  = [0,2,4,5,7,9,11];
+const MAJ = [0,2,4,5,7,9,11];
+const ROMAN = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ'];
+const DQ = ['', 'm', 'm', '', '', 'm', 'dim'];          // ダイアトニックの並び M-m-m-M-M-m-dim
+const QNAME = {'':'メジャー（M）', m:'マイナー（m）', dim:'ディミニッシュ（dim）'};
+const FUNC = [0,1,0,1,2,0,2];                             // 0=T 1=SD 2=D
+const FNAME = ['故郷系（T・トニック）','旅路系（SD・サブドミナント）','戦い系（D・ドミナント）'];
+const KEYS = [ {li:0,acc:0},{li:4,acc:0},{li:1,acc:0},{li:5,acc:0},{li:2,acc:0},{li:3,acc:0},{li:6,acc:-1},{li:2,acc:-1},{li:5,acc:-1} ];
+
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const nn = (li,acc) => LET[li] + (acc>0 ? '♯'.repeat(acc) : '♭'.repeat(-acc));
+const keyName = k => nn(k.li,k.acc);
+
+function scale(k){
+  return MAJ.map((st,i) => {
+    const li = (k.li+i)%7;
+    let acc = ((PC[k.li]+k.acc+st) - PC[li]) % 12;
+    if (acc>6) acc-=12; if (acc<-6) acc+=12;
+    return {li, acc};
+  });
+}
+// 度数 d(0-6)・変化 alt・種類 q からコード名
+function chordOf(k, d, alt=0, q=DQ[d]){
+  const n = scale(k)[d];
+  return {name: nn(n.li, n.acc+alt) + q, acc: n.acc+alt, li: n.li};
+}
+const diaName = (k,d) => chordOf(k,d).name;
+const romanOf = (d, alt=0, q=DQ[d]) => ROMAN[d] + (alt<0 ? '♭' : '') + q;   // スライドの表記（Ⅵ♭・Ⅱ♭）に合わせる
+// 読みにくい綴り（C♭・F♭・E♯・B♯・ダブル）は避ける
+const awkward = c => Math.abs(c.acc)>1 || ['C♭','F♭','E♯','B♯'].includes(nn(c.li,c.acc));
+const diaList = k => DQ.map((_,d)=>diaName(k,d)).join('　');
+
+/* ---------- 問題の作り方 ---------- */
+let usedKeys = [];
+function freshKey(avoidC){
+  let pool = KEYS.filter(k => !usedKeys.slice(-2).includes(keyName(k)));
+  if (avoidC) pool = pool.filter(k => keyName(k)!=='C');
+  const k = pick(pool); usedKeys.push(keyName(k)); return k;
+}
+const ugly = s => /♭♭|♯♯|C♭|F♭|E♯|B♯/.test(s);
+function fill(correct, cands, n=4){
+  const out = [correct];
+  for (const c of shuffle(cands)) { if (ugly(c)) continue; if (out.length>=n) break; if (!out.includes(c)) out.push(c); }
+  return shuffle(out);
+}
+
+const GEN = {
+  // 1. 冒険する国
+  scaleNote(){
+    const k = freshKey(true), s = scale(k), i = 1+rnd(6), ans = nn(s[i].li,s[i].acc);
+    const c = [nn(s[i].li,s[i].acc+1), nn(s[i].li,s[i].acc-1), nn(s[(i+1)%7].li,s[(i+1)%7].acc), nn(s[i-1].li,s[i-1].acc)];
+    return {stage:0, k, q:`Key of ${keyName(k)} のメジャースケール。<span class="big">${i+1}番目の音は？</span>`,
+      choices: fill(ans, c), ans,
+      ex:`${keyName(k)}メジャースケール：${s.map(x=>nn(x.li,x.acc)).join(' ')}<br>全・全・半・全・全・全・半 で数えよう。`};
+  },
+  quality(){
+    const k = freshKey(), d = rnd(7), ans = QNAME[DQ[d]];
+    return {stage:0, k, q:`ダイアトニックコードの <span class="big">${d+1}番目は何の種類？</span>`,
+      choices: [QNAME[''],QNAME.m,QNAME.dim], ans, noKey:true,
+      ex:`並びはどのKeyでも同じ。<b>M - m - m - M - M - m - dim</b>`};
+  },
+  // 2. キャラクター図鑑
+  degToChord(){
+    const k = freshKey(), d = rnd(7), ans = diaName(k,d);
+    const c = [chordOf(k,d,0,DQ[d]==='m'?'':'m').name, diaName(k,(d+1)%7), diaName(k,(d+6)%7), diaName(k,(d+2)%7), diaName(k,(d+5)%7)];
+    return {stage:1, k, q:`Key of ${keyName(k)} で<span class="big">${romanOf(d)} は？</span>`,
+      choices: fill(ans, c), ans, ex:`Key of ${keyName(k)}：${diaList(k)}`};
+  },
+  chordToDeg(){
+    const k = freshKey(), d = rnd(7), ans = romanOf(d);
+    const c = [romanOf((d+1)%7), romanOf((d+6)%7), romanOf((d+2)%7), romanOf((d+4)%7), romanOf((d+3)%7)];
+    return {stage:1, k, q:`Key of ${keyName(k)} で<span class="big">${diaName(k,d)} はディグリーで？</span>`,
+      choices: fill(ans, c), ans, ex:`Key of ${keyName(k)}：${diaList(k)}<br>${diaName(k,d)} は ${d+1}番目 → ${ans}`};
+  },
+  // 3. 冒険ルート
+  progression(){
+    const P = [ {n:'50s進行', d:[0,5,3,4]}, {n:'王道進行', d:[3,4,2,5]}, {n:'循環コード（Ⅰ-Ⅵm-Ⅱm-Ⅴ）', d:[0,5,1,4]}, {n:'Axis進行', d:[0,4,5,3]} ];
+    const p = pick(P), k = freshKey(true);
+    const seq = ds => ds.map(d=>diaName(k,d)).join(' → ');
+    const ans = seq(p.d);
+    const wrongs = [];
+    for (let t=0;t<20 && wrongs.length<6;t++){
+      const ds = p.d.slice(), i = rnd(4); ds[i] = (ds[i] + pick([1,6,2,5]))%7;
+      wrongs.push(seq(ds));
+    }
+    const kk = pick(KEYS.filter(x=>keyName(x)!==keyName(k)));
+    wrongs.unshift(p.d.map(d=>diaName(kk,d)).join(' → '));
+    return {stage:2, k, q:`${p.n}<span class="big" style="font-size:20px">${p.d.map(d=>romanOf(d)).join(' - ')}</span>Key of ${keyName(k)} で弾くと？`,
+      choices: fill(ans, wrongs), ans, small:true, ex:`Key of ${keyName(k)}：${diaList(k)}`};
+  },
+  transpose(){
+    const from = {li:0,acc:0}, k = freshKey(true);
+    const p = pick([[0,5,1,4],[0,5,3,4],[3,4,2,5],[1,4,0,5]]);
+    const src = p.map(d=>diaName(from,d)).join(' - ');
+    const ans = p.map(d=>diaName(k,d)).join(' → ');
+    const wrongs = [];
+    for (let t=0;t<60 && wrongs.length<6;t++){
+      const i = rnd(4), ds = p.slice(); const alt = pick([0,1]);
+      const arr = ds.map((d,j)=> j===i ? (alt ? chordOf(k,d,0,DQ[d]==='m'?'':'m').name : diaName(k,(d+pick([1,6]))%7)) : diaName(k,d));
+      const w = arr.join(' → '); if (!wrongs.includes(w)) wrongs.push(w);
+    }
+    const kk = pick(KEYS.filter(x=>keyName(x)!==keyName(k) && keyName(x)!=='C'));
+    wrongs.unshift(p.map(d=>diaName(kk,d)).join(' → '));
+    return {stage:2, k, q:`Key of C で <span class="big" style="font-size:20px">${src}</span>この進行を Key of ${keyName(k)} にトランスポーズすると？`,
+      choices: fill(ans, wrongs), ans, small:true,
+      ex:`まずディグリーに直す：${p.map(d=>romanOf(d)).join(' - ')}<br>Key of ${keyName(k)}：${diaList(k)}`};
+  },
+  // 4. 冒険エリア
+  func(){
+    const k = freshKey(), d = rnd(7), ans = FNAME[FUNC[d]];
+    return {stage:3, k, q:`Key of ${keyName(k)} の<span class="big">${diaName(k,d)}（${romanOf(d)}）</span>はどのエリア？`,
+      choices: FNAME.slice(), ans, small:true,
+      ex:`故郷系(T)：Ⅰ・Ⅲm・Ⅵm／旅路系(SD)：Ⅳ・Ⅱm／戦い系(D)：Ⅴ・Ⅶdim`};
+  },
+  substitute(){
+    const k = freshKey(), d = pick([0,2,5,3,1,4,6]);
+    const mates = [0,1,2,3,4,5,6].filter(x=>x!==d && FUNC[x]===FUNC[d]);
+    const others = [0,1,2,3,4,5,6].filter(x=>FUNC[x]!==FUNC[d]);
+    const a = pick(mates), ans = diaName(k,a);
+    return {stage:3, k, q:`Key of ${keyName(k)} の曲の<span class="big">${diaName(k,d)}（${romanOf(d)}）</span>を、同じエリアの仲間（代理コード）に取り替えるなら？`,
+      choices: fill(ans, others.map(x=>diaName(k,x))), ans,
+      ex:`${romanOf(d)} は${FNAME[FUNC[d]]}。同じエリアは ${mates.map(x=>romanOf(x)+'＝'+diaName(k,x)).join('、')}`};
+  },
+  // 5. ダイアトニック以外
+  borrowed(){
+    const B = [ {d:2,alt:0,q:''}, {d:3,alt:0,q:'m'}, {d:5,alt:-1,q:''}, {d:1,alt:-1,q:''}, {d:5,alt:0,q:''} ];
+    let k, b, c, t=0;
+    do { k = freshKey(); b = pick(B); c = chordOf(k,b.d,b.alt,b.q); t++; } while (awkward(c) && t<30);
+    const ans = c.name;
+    const cand = [diaName(k,b.d), chordOf(k,b.d,b.alt===0?-1:0,b.q).name, chordOf(k,b.d,b.alt,b.q==='m'?'':'m').name, diaName(k,(b.d+1)%7), diaName(k,(b.d+6)%7), chordOf(k,b.d,1,b.q).name];
+    const hint = b.alt<0 ? `${ROMAN[b.d]}の音（${nn(scale(k)[b.d].li,scale(k)[b.d].acc)}）を半音下げた ${nn(c.li,c.acc)} がルート。` :
+                 `ダイアトニックの ${romanOf(b.d)}＝${diaName(k,b.d)} の種類だけを変える。`;
+    return {stage:4, k, q:`Key of ${keyName(k)} の曲に<span class="big">${romanOf(b.d,b.alt,b.q)}</span>が出てきた。弾くコードは？`,
+      choices: fill(ans, cand), ans,
+      ex:`数字の通りに弾くだけ！${hint}<br>※同主調から借りてくるコード＝モーダルインターチェンジ`};
+  },
+  notDia(){
+    const B = [ {d:2,alt:0,q:''}, {d:3,alt:0,q:'m'}, {d:5,alt:-1,q:''}, {d:5,alt:0,q:''}, {d:1,alt:0,q:''} ];
+    let k, b, c, t=0;
+    do { k = freshKey(); b = pick(B); c = chordOf(k,b.d,b.alt,b.q); t++; } while (awkward(c) && t<30);
+    const ans = c.name;
+    const dia = shuffle([0,1,2,3,4,5,6].filter(x=>x!==b.d)).slice(0,3).map(x=>diaName(k,x));
+    return {stage:4, k, q:`Key of ${keyName(k)} で、<span class="big">ダイアトニックコード<u>ではない</u>のは？</span>`,
+      choices: shuffle([ans, ...dia]), ans,
+      ex:`Key of ${keyName(k)}：${diaList(k)}<br>${ans} は ${romanOf(b.d,b.alt,b.q)}（ダイアトニック以外）`};
+  },
+};
+const ORDER = ['scaleNote','quality','degToChord','chordToDeg','degToChord','progression','transpose','func','substitute','func','borrowed','notDia'];
+const STAGES = ['冒険する国','キャラクター図鑑','冒険ルート','冒険エリア','異国からの助っ人'];
+
+/* ---------- 進行 ---------- */
+let Q = [], idx = 0, log = [];
+const $ = id => document.getElementById(id);
+function build(){
+  usedKeys = [];
+  Q = ORDER.map(g => { let q, t=0; do { q = GEN[g](); t++; } while (new Set(q.choices).size !== q.choices.length && t<20); return q; });
+  idx = 0; log = [];
+}
+function show(){
+  const q = Q[idx];
+  $('stage').textContent = `${q.stage+1}. ${STAGES[q.stage]}`;
+  $('cnt').textContent = `${idx+1}/${Q.length}`;
+  $('bar').style.width = (idx/Q.length*100)+'%';
+  $('key').textContent = q.noKey ? 'どのKeyでも' : `🏰 Key of ${keyName(q.k)}`;
+  $('q').innerHTML = q.q;
+  const box = $('choices'); box.innerHTML = '';
+  box.style.gridTemplateColumns = (q.small || q.choices.length===3) ? '1fr' : '1fr 1fr';
+  q.choices.forEach(c => {
+    const b = document.createElement('button'); b.textContent = c;
+    if (q.small) b.style.fontSize = '16px';
+    b.onclick = () => answer(b, c); box.appendChild(b);
+  });
+  $('fb').classList.add('hidden'); $('next').classList.add('hidden');
+  window.scrollTo({top:0});
+}
+function answer(btn, c){
+  const q = Q[idx], ok = c === q.ans;
+  log.push({ok, q});
+  [...$('choices').children].forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.ans) b.classList.add('ok');
+    else if (b === btn) b.classList.add('ng'); else b.classList.add('dim');
+  });
+  const fb = $('fb');
+  fb.className = 'fb' + (ok ? '' : ' ng');
+  fb.innerHTML = `<b class="t ${ok?'ok':'ng'}">${ok ? '正解！' : '残念…　正解は ' + q.ans}</b>${q.ex}`;
+  $('next').textContent = idx === Q.length-1 ? '冒険の記録を見る' : '次へ';
+  $('next').classList.remove('hidden');
+  $('next').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('next').onclick = () => { idx++; idx < Q.length ? show() : result(); };
+
+const RANKS = [
+  [12,'伝説の勇者','全問正解！どの国でも自由に冒険できます'],
+  [10,'熟練の冒険者','あと少しで全問正解！'],
+  [7,'一人前の冒険者','地図はだいぶ読めてきました'],
+  [4,'見習い冒険者','スライドを見返してもう一度挑戦しよう'],
+  [0,'旅立ちの村人','まずはダイアトニックの並びから復習しよう'],
+];
+function result(){
+  $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
+  const n = log.filter(x=>x.ok).length, r = RANKS.find(x=>n>=x[0]);
+  const nick = $('nick').value.trim();
+  $('who').textContent = nick ? `冒険者：${nick}` : '';
+  $('score').innerHTML = `${n}<small> / ${log.length}</small>`;
+  $('rank').textContent = `称号「${r[1]}」`;
+  $('rankSub').textContent = r[2];
+  $('stg').innerHTML = STAGES.map((s,i) => {
+    const xs = log.filter(x=>x.q.stage===i), ok = xs.filter(x=>x.ok).length;
+    return `<div><span>${i+1}. ${s}</span><b>${'★'.repeat(ok)}${'☆'.repeat(xs.length-ok)}　${ok}/${xs.length}</b></div>`;
+  }).join('');
+  $('keys').textContent = '今回めぐった国：' + [...new Set(log.filter(x=>!x.q.noKey).map(x=>'Key of '+keyName(x.q.k)))].join('・');
+  const d = new Date(), p = v => String(v).padStart(2,'0');
+  $('stamp').textContent = `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  const miss = log.filter(x=>!x.ok);
+  $('miss').classList.toggle('hidden', !miss.length);
+  $('missList').innerHTML = miss.map(x => `<li>${x.q.q.replace(/<[^>]+>/g,' ')}<br>→ <span class="a">${x.q.ans}</span></li>`).join('');
+  window.scrollTo({top:0});
+}
+$('go').onclick = () => { build(); $('start').classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
+$('again').onclick = () => { build(); $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
+</script>
+</body>
+</html>
